@@ -33,19 +33,13 @@ Ya que usamos VLSM para crear subredes con distintos tamaños de espacios de dir
 
 Ahora separamos las primeras 1024 IPs de nuestro espacio de direccionamiento para nuestra dirección de red, nuestros 1022 hosts y una direccion de broadcast para la VLAN. Por ejemplo la VLAN 30 Guest toma las IPs de 172.26.0.0 hasta 172.26.3.255, siendo 172.26.0.1 la IP de la subred y 172.26.3.255 la IP de broadcast. Se puede hacer esto para las demas IPs para generar la siguiente tabla de direccionamiento.
 
-<html>
-<body>
-<!--StartFragment-->
-VLAN | Nombre | Usuarios | Network IP | Máscara | Rango de IPs disponibles | Default Gateway | Broadcast IP
--- | -- | -- | -- | -- | -- | -- | --
-30 | Guest | 1022 | 172.26.0.0 | 255.255.252.0 /22 | 172.26.0.10 – 172.26.3.254 | 172.26.0.1 | 172.26.3.255
-50 | Internal | 1022 | 172.26.4.0 | 255.255.252.0 /22 | 172.26.4.10 – 172.26.7.254 | 172.26.4.1 | 172.26.7.255
-65 | Service| 254 | 172.26.8.0 | 255.255.255.0 /24 | 172.26.8.10 – 172.26.8.254 | 172.26.8.1 | 172.26.8.255
-99 | Native | 254 | 172.26.12.0 | 255.255.255.0 /24 | 172.26.12.10 – 172.26.12.254 | 172.26.12.1 | 172.26.12.255
+| VLAN | Nombre     | Usuarios | Network IP    | Máscara              | Rango de IPs disponibles          | Default Gateway | Broadcast IP     |
+|------|------------|----------|---------------|-----------------------|-----------------------------------|------------------|------------------|
+| 30   | Guest      | 1022     | 172.26.0.0    | 255.255.252.0 (/22)   | 172.26.0.10 – 172.26.3.254        | 172.26.0.1       | 172.26.3.255     |
+| 50   | Internal   | 1022     | 172.26.4.0    | 255.255.252.0 (/22)   | 172.26.4.10 – 172.26.7.254        | 172.26.4.1       | 172.26.7.255     |
+| 65   | Serv. / TS | 254      | 172.26.8.0    | 255.255.255.0 (/24)   | 172.26.8.10 – 172.26.8.254        | 172.26.8.1       | 172.26.8.255     |
+| 99   | Nativa     | 254      | 172.26.12.0   | 255.255.255.0 (/24)   | 172.26.12.10 – 172.26.12.254      | 172.26.12.1      | 172.26.12.255    |
 
-<!--EndFragment-->
-</body>
-</html>
 
 ## Aprendizajes
 * Donde se debe aplicar un
