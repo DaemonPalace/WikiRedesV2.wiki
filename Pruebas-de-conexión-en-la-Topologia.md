@@ -56,3 +56,4 @@ Enviamos un PDU desde una PC en VLAN 30 (por ejemplo, IP `172.26.0.10`) hacia el
   - En la ventana "User Created PDUs", el estado indicó **"Successful"**.
   - El paquete llegó al destino y regresó, confirmando conectividad.
 - **Captura de Event List**:
+
