@@ -50,10 +50,3 @@ La funcionalidad **"Send Simple PDU"** en Cisco Packet Tracer permite enviar un 
    - Usamos "Capture/Forward" para avanzar paso a paso y observar el trayecto del PDU en la red.
    - La lista de eventos mostró el envío del "Echo Request" y la respuesta "Echo Reply".
 
-### Ejemplo de Verificación
-Enviamos un PDU desde una PC en VLAN 30 (por ejemplo, IP `172.26.0.10`) hacia el dispositivo con IP `172.26.0.11`:
-- **Resultado Exitoso**:
-  - En la ventana "User Created PDUs", el estado indicó **"Successful"**.
-  - El paquete llegó al destino y regresó, confirmando conectividad.
-- **Captura de Event List**:
-
