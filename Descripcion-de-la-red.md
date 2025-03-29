@@ -53,13 +53,13 @@ Los siguientes puertos en cada switch se configuran para la respectiva VLAN:
 
 # Aprendizajes
 
-* ¿Se requiere asignación dinámica y/o estática? ¿Dónde se requiere cada tipo de asignación de direcciones IP?
+¿Se requiere asignación dinámica y/o estática? ¿Dónde se requiere cada tipo de asignación de direcciones IP?
 - Sí, se requieren ambos tipos de asignación. La asignación dinámica mediante DHCP se utiliza en dispositivos cliente como PCs, laptops, tablets y smartphones, ya que estos pueden conectarse y desconectarse frecuentemente. En cambio, la asignación estática se reserva para dispositivos críticos como routers, switches y servidores (DHCP, DNS, Web), que requieren una dirección IP fija para asegurar su disponibilidad y funcionamiento constante dentro de la red.
 
-* ¿La traducción de direcciones debe hacerse de forma dinámica, estática o por puertos?
+¿La traducción de direcciones debe hacerse de forma dinámica, estática o por puertos?
 - Se implementa traducción de direcciones por puertos (PAT) en el router R_SOHO, lo que permite que múltiples dispositivos internos compartan una única dirección IP pública para acceder a Internet. Esta técnica mejora la eficiencia del direccionamiento y es adecuada para entornos SOHO. Además, se utiliza enrutamiento dinámico con el protocolo RIP v2 para facilitar la comunicación entre VLANs y redes remotas sin necesidad de definir rutas manualmente.
 
-* ¿En qué terminales se deben configurar los servicios requeridos?
+¿En qué terminales se deben configurar los servicios requeridos?
 - Los servicios deben configurarse en:
 
 Router R_SOHO, para NAT, enrutamiento dinámico y direccionamiento por subinterfaces.
@@ -68,47 +68,47 @@ Switches SW1, SW2 y SW3, para la segmentación mediante VLANs y la propagación 
 
 Servidores, donde se instalan y configuran los servicios de DHCP, DNS y Web (HTTP).
 
-* ¿Qué comando TCP/IP debe utilizar para verificar la asignación correcta de direcciones IP?
+¿Qué comando TCP/IP debe utilizar para verificar la asignación correcta de direcciones IP?
 - El comando ipconfig en sistemas Windows permite visualizar las configuraciones de red del dispositivo, incluyendo dirección IP, máscara de subred y puerta de enlace predeterminada. Es útil para verificar si un dispositivo recibió correctamente una IP mediante DHCP.
 
 
 ![image](https://github.com/user-attachments/assets/1ac7695a-cfcd-4bae-9b73-98c8133caeaf)
 > Fig 3. Comando ipconfig en PC1.
 
-* ¿Qué comando CISCO debe utilizar para verificar la configuración de VLANs?
+¿Qué comando CISCO debe utilizar para verificar la configuración de VLANs?
 - El comando show vlan brief muestra el listado de VLANs configuradas en un switch, junto con los puertos asociados y su estado. Es útil para verificar la segmentación lógica de la red.
 
 
 ![image](https://github.com/user-attachments/assets/7d3a3edf-4523-431f-9a71-abdb1aee37d0)
 > Fig 4. Comando show vlan brief en SW2.
 
-* ¿Qué comandos TCP/IP debe utilizar para verificar la conectividad entre dispositivos?
+¿Qué comandos TCP/IP debe utilizar para verificar la conectividad entre dispositivos?
 - El comando ping permite comprobar la conectividad entre dos dispositivos en la red enviando paquetes ICMP. También se puede utilizar tracert para rastrear la ruta que sigue un paquete hasta su destino. En Packet Tracer, se pueden emular estos comandos o utilizar herramientas de simulación de paquetes.
 
 
 ![image](https://github.com/user-attachments/assets/35d91459-5ba5-4fdc-871c-6901a824107f)
 > Fig 5. Comando ping en PC1.
 
-* ¿Los PCs y dispositivos móviles tienen conectividad con su puerta de enlace? ¿Por qué?
+¿Los PCs y dispositivos móviles tienen conectividad con su puerta de enlace? ¿Por qué?
 - Sí, debido a que se configuraron correctamente las direcciones de gateway para cada VLAN y se distribuyeron automáticamente a través del servidor DHCP, garantizando que los dispositivos puedan alcanzar su puerta de enlace para acceder a otras redes.
 
-* ¿Existe conectividad entre PCs de VLANs distintas? ¿Por qué?
+¿Existe conectividad entre PCs de VLANs distintas? ¿Por qué?
 - Sí, existe conectividad gracias a la implementación del enrutamiento dinámico con RIP v2 en el router R_SOHO, lo cual permite el reenvío de paquetes entre diferentes subredes asociadas a las VLANs.
 
-* ¿Qué comando CISCO debe utilizar para verificar la configuración de STP?
+¿Qué comando CISCO debe utilizar para verificar la configuración de STP?
 - El comando show spanning-tree proporciona información detallada sobre el estado del protocolo STP, incluyendo qué puertos están bloqueados o activos, la prioridad del switch y la topología libre de bucles establecida.
 
-* ¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
+¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
 - El switch SW3 fue configurado con la prioridad más baja, lo cual lo designa como puente raíz en la topología STP. Esto se hace para controlar el punto central del árbol de expansión y optimizar la red evitando bucles.
 
-* ¿Qué comando TCP/IP debe utilizar para verificar Telnet entre dispositivos?
+¿Qué comando TCP/IP debe utilizar para verificar Telnet entre dispositivos?
 - El comando telnet [IP_del_dispositivo] permite establecer una conexión remota a través del protocolo Telnet. Si la sesión se inicia correctamente, se confirma que el servicio está activo y accesible en el dispositivo de destino.
 
-* ¿En qué interfaces se deben configurar los protocolos OSPF o EIGRP (no RIP)?
+¿En qué interfaces se deben configurar los protocolos OSPF o EIGRP (no RIP)?
 - Este tipo de protocolos deben configurarse en las interfaces WAN o enlaces entre routers, es decir, en aquellas que interconectan distintas redes. En este laboratorio se usa RIP v2, pero OSPF/EIGRP serían aplicables en escenarios más grandes.
 
-* ¿Todos los usuarios pueden acceder a la página web personalizada mediante el nombre de dominio?
+¿Todos los usuarios pueden acceder a la página web personalizada mediante el nombre de dominio?
 - Sí, todos los usuarios tienen acceso gracias a la configuración del servidor DNS, que permite resolver correctamente el nombre del dominio hacia la dirección IP del servidor web ubicado en la red DMZ.
 
-* ¿Requiere algún servicio adicional para el funcionamiento correcto de la red? ¿Cuál y por qué?
+¿Requiere algún servicio adicional para el funcionamiento correcto de la red? ¿Cuál y por qué?
 - No. La red funciona correctamente con los servicios implementados (DHCP, DNS, NAT y HTTP), cumpliendo los objetivos establecidos sin necesidad de servicios adicionales.
