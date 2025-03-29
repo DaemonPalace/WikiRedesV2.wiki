@@ -24,7 +24,7 @@ Hemos recreado la topologia propuesta en la sala de redes utilizando los siguien
 ## Subneteo - red SOHO
 
 Se nos pide asignar las IPs del siguiente espacio de direccionamiento de forma que se cumplan los requisitos pedidos por cada VLAN.
-* Espacio de direccionamiento: 172.17x.0.0/16 donde la x cambia para cada VLAN. Para poder encontrar la manera de distribuir el espacio de direccionamiento de forma eficiente usaremos VLANs con VLSM (Variable Length Subnet Mask). Esto nos permite crear VLANs con los requerimientos de tamaño que necesite cada una de las subredes en terminos de clientes o numero de subredes a crear.
+* Espacio de direccionamiento: 172.17x.0.0/16. Para poder encontrar la manera de distribuir el espacio de direccionamiento de forma eficiente usaremos VLANs con VLSM (Variable Length Subnet Mask). Esto nos permite crear VLANs con los requerimientos de tamaño que necesite cada una de las subredes en terminos de clientes o numero de subredes a crear.
 
 ### Proceso de subneteo
 
@@ -51,62 +51,64 @@ Los siguientes puertos en cada switch se configuran para la respectiva VLAN:
 | 99   | Nativa     | 21-24    |
 
 
-## Aprendizajes
-¿Se requiere asignación dinámica y/o estática? ¿Dónde se requiere cada tipo de asignación de direcciones IP?
+# Aprendizajes
 
-Se requieren ambos tipos de asignacion ya que diferentes dispositivos tienen diferentes caracteristicas. En una SOHO tiene sentido usar DHCP ya que los dispositivos pueden ser intermitentes y no permanecer conectados a la red constantemente, mientras que un servidor WEB o DNS, o un dispositivo de red como un router o un switch si requiere de acceso constante y estatico, por lo que es razonable usar una direccion estatica.
+* ¿Se requiere asignación dinámica y/o estática? ¿Dónde se requiere cada tipo de asignación de direcciones IP?
+- Sí, se requieren ambos tipos de asignación. La asignación dinámica mediante DHCP se utiliza en dispositivos cliente como PCs, laptops, tablets y smartphones, ya que estos pueden conectarse y desconectarse frecuentemente. En cambio, la asignación estática se reserva para dispositivos críticos como routers, switches y servidores (DHCP, DNS, Web), que requieren una dirección IP fija para asegurar su disponibilidad y funcionamiento constante dentro de la red.
 
-¿La traducción de direcciones debe hacerse de forma dinámica, estática o por puertos?
+* ¿La traducción de direcciones debe hacerse de forma dinámica, estática o por puertos?
+- Se implementa traducción de direcciones por puertos (PAT) en el router R_SOHO, lo que permite que múltiples dispositivos internos compartan una única dirección IP pública para acceder a Internet. Esta técnica mejora la eficiencia del direccionamiento y es adecuada para entornos SOHO. Además, se utiliza enrutamiento dinámico con el protocolo RIP v2 para facilitar la comunicación entre VLANs y redes remotas sin necesidad de definir rutas manualmente.
 
-En el proyecto se implementa enrutamiento dinámico mediante el protocolo RIP v2 en el router R_SOHO, lo que permite la comunicación automática entre las distintas VLANs y otras redes conectadas, facilitando el intercambio de rutas sin necesidad de configuraciones estáticas. Adicionalmente, para permitir el acceso de múltiples dispositivos internos a Internet, se utiliza traducción de direcciones por puertos (PAT), que permite que todos los clientes compartan una única IP pública al salir a la red externa.
+* ¿En qué terminales se deben configurar los servicios requeridos?
+- Los servicios deben configurarse en:
 
-¿En qué terminales se deben configurar los servicios requeridos?
+Router R_SOHO, para NAT, enrutamiento dinámico y direccionamiento por subinterfaces.
 
-Los servicios requeridos deben de configurarse en el router R_SOHO, y en los switches SW1, SW2, SW3 para la parte de direccionamiento y enrutamiento, y en los servidores para los servicios WEB, DNS o DHCP.
+Switches SW1, SW2 y SW3, para la segmentación mediante VLANs y la propagación del tráfico.
 
-¿Qué comando TCP/IP debe utilizar para verificar la asignación correcta de direcciones IP?
+Servidores, donde se instalan y configuran los servicios de DHCP, DNS y Web (HTTP).
 
-El comando ipconfig nos deja verificar la informacion de nuestras conexiones de red, ya sea por una red Ethernet cableada o una conexión inalambrica Bluetooth o WiFi.
+* ¿Qué comando TCP/IP debe utilizar para verificar la asignación correcta de direcciones IP?
+- El comando ipconfig en sistemas Windows permite visualizar las configuraciones de red del dispositivo, incluyendo dirección IP, máscara de subred y puerta de enlace predeterminada. Es útil para verificar si un dispositivo recibió correctamente una IP mediante DHCP.
 
 
+![image](https://github.com/user-attachments/assets/1ac7695a-cfcd-4bae-9b73-98c8133caeaf)
+> Fig 3. Comando ipconfig en PC1.
 
-¿Qué comando CISCO debe utilizar para verificar la configuración de VLANs?
+* ¿Qué comando CISCO debe utilizar para verificar la configuración de VLANs?
+- El comando show vlan brief muestra el listado de VLANs configuradas en un switch, junto con los puertos asociados y su estado. Es útil para verificar la segmentación lógica de la red.
 
-El comando que nos deja vuisualizar la informacion de las VLANs configuradas en los dispositivos es show vlan brief.
 
-¿Qué comandos TCP/IP debe utilizar para verificar la conectividad entre dispositivos?
+![image](https://github.com/user-attachments/assets/7d3a3edf-4523-431f-9a71-abdb1aee37d0)
+> Fig 4. Comando show vlan brief en SW2.
 
-El comando de ping nos permite verificar la conexión entre dos dispositivos y podemos hacer uso de los packets de cisco para probar la conectividad mandando paquetes de manera emulada.
+* ¿Qué comandos TCP/IP debe utilizar para verificar la conectividad entre dispositivos?
+- El comando ping permite comprobar la conectividad entre dos dispositivos en la red enviando paquetes ICMP. También se puede utilizar tracert para rastrear la ruta que sigue un paquete hasta su destino. En Packet Tracer, se pueden emular estos comandos o utilizar herramientas de simulación de paquetes.
 
-¿Los PCs y dispositivos móviles tienen conectividad con su puerta de enlace? ¿Por qué?
 
-Sí, porque se configuraron correctamente los gateways por VLAN y se asignaron vía DHCP.
+![image](https://github.com/user-attachments/assets/35d91459-5ba5-4fdc-871c-6901a824107f)
+> Fig 5. Comando ping en PC1.
 
-¿Existe conectividad entre PCs de VLANs distintas? ¿Por qué?
+* ¿Los PCs y dispositivos móviles tienen conectividad con su puerta de enlace? ¿Por qué?
+- Sí, debido a que se configuraron correctamente las direcciones de gateway para cada VLAN y se distribuyeron automáticamente a través del servidor DHCP, garantizando que los dispositivos puedan alcanzar su puerta de enlace para acceder a otras redes.
 
-Sí, gracias al enrutamiento dinámico (RIP v2) implementado en R_SOHO.
+* ¿Existe conectividad entre PCs de VLANs distintas? ¿Por qué?
+- Sí, existe conectividad gracias a la implementación del enrutamiento dinámico con RIP v2 en el router R_SOHO, lo cual permite el reenvío de paquetes entre diferentes subredes asociadas a las VLANs.
 
-¿Qué comando CISCO debe utilizar para verificar la configuración de STP?
+* ¿Qué comando CISCO debe utilizar para verificar la configuración de STP?
+- El comando show spanning-tree proporciona información detallada sobre el estado del protocolo STP, incluyendo qué puertos están bloqueados o activos, la prioridad del switch y la topología libre de bucles establecida.
 
-El comando show spanning-tree nos muestra la informacion del protocolo, como que puertos estan bloqueados o disponibles, y tambien evita los bucles en la red.
+* ¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
+- El switch SW3 fue configurado con la prioridad más baja, lo cual lo designa como puente raíz en la topología STP. Esto se hace para controlar el punto central del árbol de expansión y optimizar la red evitando bucles.
 
-¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
+* ¿Qué comando TCP/IP debe utilizar para verificar Telnet entre dispositivos?
+- El comando telnet [IP_del_dispositivo] permite establecer una conexión remota a través del protocolo Telnet. Si la sesión se inicia correctamente, se confirma que el servicio está activo y accesible en el dispositivo de destino.
 
-El switch SW3, configurado con la prioridad más baja para controlar la topología STP.
+* ¿En qué interfaces se deben configurar los protocolos OSPF o EIGRP (no RIP)?
+- Este tipo de protocolos deben configurarse en las interfaces WAN o enlaces entre routers, es decir, en aquellas que interconectan distintas redes. En este laboratorio se usa RIP v2, pero OSPF/EIGRP serían aplicables en escenarios más grandes.
 
-¿Qué comando TCP/IP debe utilizar para verificar Telnet entre dispositivos?
+* ¿Todos los usuarios pueden acceder a la página web personalizada mediante el nombre de dominio?
+- Sí, todos los usuarios tienen acceso gracias a la configuración del servidor DNS, que permite resolver correctamente el nombre del dominio hacia la dirección IP del servidor web ubicado en la red DMZ.
 
-El comando telnet <ip> se utiliza para establecer una conexión remota hacia otro dispositivo en la red a través del protocolo Telnet, permitiendo acceder a su línea de comandos desde un terminal.
-
-¿En qué interfaces se deben configurar los protocolos OSPF o EIGRP (no RIP)?
-
-El protocolo ded enrutamiento se configura en los enlaces o interfaces de enlace WAN entre routers.
-
-¿Todos los usuarios pueden acceder a la página web personalizada mediante el nombre de dominio?
-
-Si, debido a la correcta resolución de nombres por el servidor DNS y el enrutamiento configurado.
-
-¿Requiere algún servicio adicional para el funcionamiento correcto de la red? ¿Cuál y por qué?
-
-No, los servicios DHCP, DNS, NAT, y Web cubren los requerimientos de la red.
- 
+* ¿Requiere algún servicio adicional para el funcionamiento correcto de la red? ¿Cuál y por qué?
+- No. La red funciona correctamente con los servicios implementados (DHCP, DNS, NAT y HTTP), cumpliendo los objetivos establecidos sin necesidad de servicios adicionales.
