@@ -21,7 +21,6 @@ Hemos recreado la topologia propuesta en la sala de redes utilizando los siguien
 * Servidor Web/DNS/DHCP
 * PCs, laptops, impresoras, smartphones
 
-
 ## Subneteo - red SOHO
 
 Se nos pide asignar las IPs del siguiente espacio de direccionamiento de forma que se cumplan los requisitos pedidos por cada VLAN.
@@ -37,10 +36,77 @@ Ahora separamos las primeras 1024 IPs de nuestro espacio de direccionamiento par
 |------|------------|----------|---------------|-----------------------|-----------------------------------|------------------|------------------|
 | 30   | Guest      | 1022     | 172.26.0.0    | 255.255.252.0 (/22)   | 172.26.0.10 – 172.26.3.254        | 172.26.0.1       | 172.26.3.255     |
 | 50   | Internal   | 1022     | 172.26.4.0    | 255.255.252.0 (/22)   | 172.26.4.10 – 172.26.7.254        | 172.26.4.1       | 172.26.7.255     |
-| 65   | Serv. / TS | 254      | 172.26.8.0    | 255.255.255.0 (/24)   | 172.26.8.10 – 172.26.8.254        | 172.26.8.1       | 172.26.8.255     |
+| 65   | Service    | 254      | 172.26.8.0    | 255.255.255.0 (/24)   | 172.26.8.10 – 172.26.8.254        | 172.26.8.1       | 172.26.8.255     |
 | 99   | Nativa     | 254      | 172.26.12.0   | 255.255.255.0 (/24)   | 172.26.12.10 – 172.26.12.254      | 172.26.12.1      | 172.26.12.255    |
+
+### Asignacion de puertos
+
+Los siguientes puertos en cada switch se configuran para la respectiva VLAN:
+
+| VLAN | Nombre     | Puertos  |
+|------|------------|----------|
+| 30   | Guest      | 1-8      |
+| 50   | Internal   | 9-16     |
+| 65   | Service    | 17-20    |
+| 99   | Nativa     | 21-24    |
 
 
 ## Aprendizajes
-* Donde se debe aplicar un
+¿Se requiere asignación dinámica y/o estática? ¿Dónde se requiere cada tipo de asignación de direcciones IP?
+
+Se requieren ambos tipos de asignacion ya que diferentes dispositivos tienen diferentes caracteristicas. En una SOHO tiene sentido usar DHCP ya que los dispositivos pueden ser intermitentes y no permanecer conectados a la red constantemente, mientras que un servidor WEB o DNS, o un dispositivo de red como un router o un switch si requiere de acceso constante y estatico, por lo que es razonable usar una direccion estatica.
+
+¿La traducción de direcciones debe hacerse de forma dinámica, estática o por puertos?
+
+En el proyecto se implementa enrutamiento dinámico mediante el protocolo RIP v2 en el router R_SOHO, lo que permite la comunicación automática entre las distintas VLANs y otras redes conectadas, facilitando el intercambio de rutas sin necesidad de configuraciones estáticas. Adicionalmente, para permitir el acceso de múltiples dispositivos internos a Internet, se utiliza traducción de direcciones por puertos (PAT), que permite que todos los clientes compartan una única IP pública al salir a la red externa.
+
+¿En qué terminales se deben configurar los servicios requeridos?
+
+Los servicios requeridos deben de configurarse en el router R_SOHO, y en los switches SW1, SW2, SW3 para la parte de direccionamiento y enrutamiento, y en los servidores para los servicios WEB, DNS o DHCP.
+
+¿Qué comando TCP/IP debe utilizar para verificar la asignación correcta de direcciones IP?
+
+El comando ipconfig nos deja verificar la informacion de nuestras conexiones de red, ya sea por una red Ethernet cableada o una conexión inalambrica Bluetooth o WiFi.
+
+
+
+¿Qué comando CISCO debe utilizar para verificar la configuración de VLANs?
+
+El comando que nos deja vuisualizar la informacion de las VLANs configuradas en los dispositivos es show vlan brief.
+
+¿Qué comandos TCP/IP debe utilizar para verificar la conectividad entre dispositivos?
+
+El comando de ping nos permite verificar la conexión entre dos dispositivos y podemos hacer uso de los packets de cisco para probar la conectividad mandando paquetes de manera emulada.
+
+¿Los PCs y dispositivos móviles tienen conectividad con su puerta de enlace? ¿Por qué?
+
+Sí, porque se configuraron correctamente los gateways por VLAN y se asignaron vía DHCP.
+
+¿Existe conectividad entre PCs de VLANs distintas? ¿Por qué?
+
+Sí, gracias al enrutamiento dinámico (RIP v2) implementado en R_SOHO.
+
+¿Qué comando CISCO debe utilizar para verificar la configuración de STP?
+
+El comando show spanning-tree nos muestra la informacion del protocolo, como que puertos estan bloqueados o disponibles, y tambien evita los bucles en la red.
+
+¿Cuál Switch fue asignado como puente raíz? ¿Por qué?
+
+El switch SW3, configurado con la prioridad más baja para controlar la topología STP.
+
+¿Qué comando TCP/IP debe utilizar para verificar Telnet entre dispositivos?
+
+El comando telnet <ip> se utiliza para establecer una conexión remota hacia otro dispositivo en la red a través del protocolo Telnet, permitiendo acceder a su línea de comandos desde un terminal.
+
+¿En qué interfaces se deben configurar los protocolos OSPF o EIGRP (no RIP)?
+
+El protocolo ded enrutamiento se configura en los enlaces o interfaces de enlace WAN entre routers.
+
+¿Todos los usuarios pueden acceder a la página web personalizada mediante el nombre de dominio?
+
+Si, debido a la correcta resolución de nombres por el servidor DNS y el enrutamiento configurado.
+
+¿Requiere algún servicio adicional para el funcionamiento correcto de la red? ¿Cuál y por qué?
+
+No, los servicios DHCP, DNS, NAT, y Web cubren los requerimientos de la red.
  
